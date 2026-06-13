@@ -1,12 +1,7 @@
-"use client";
-
-import { motion, useReducedMotion } from "motion/react";
 import { hero, DONATE_URL } from "@/lib/content";
 import Button from "./ui/Button";
 
 export default function HeroStory() {
-  const reduce = useReducedMotion();
-
   return (
     <section
       id="top"
@@ -54,12 +49,7 @@ export default function HeroStory() {
 
         {/* Content */}
         <div className="mx-auto w-full max-w-7xl px-5 pb-20 pt-28 sm:px-8 sm:pb-28">
-          <motion.div
-            className="max-w-3xl"
-            initial={reduce ? false : { opacity: 0, y: 24 }}
-            animate={reduce ? undefined : { opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          >
+          <div className="rise-in max-w-3xl">
             <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-paper/30 bg-navy-deep/40 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-paper backdrop-blur-sm">
               {hero.eyebrow}
             </p>
@@ -90,7 +80,7 @@ export default function HeroStory() {
                 {hero.secondaryCta}
               </a>
             </div>
-          </motion.div>
+          </div>
         </div>
 
         {/* Scroll hint */}

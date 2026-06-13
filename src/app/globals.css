@@ -154,6 +154,27 @@ body {
   animation-play-state: paused;
 }
 
+/* ------------------------------------------------------------------ *
+ * Hero entrance — pure CSS so it never depends on JS/hydration.
+ * Content is part of the keyframe (from→to); if animations are disabled
+ * (reduced-motion override below forces duration ~0), it lands on the
+ * visible `to` state via fill-mode. The hero copy can never get stuck hidden.
+ * ------------------------------------------------------------------ */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.rise-in {
+  animation: rise-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 /* Honor reduced-motion globally as a safety net (components also gate JS) */
 @media (prefers-reduced-motion: reduce) {
   html {

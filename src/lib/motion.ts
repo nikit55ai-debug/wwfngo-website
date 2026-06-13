@@ -21,5 +21,15 @@ export const stagger: Variants = {
   },
 };
 
-/** Default viewport config for whileInView reveals. */
-export const inView = { once: true, amount: 0.3 } as const;
+/**
+ * Default viewport config for in-view reveals.
+ * `amount: "some"` fires as soon as any part of the element enters, and the
+ * negative bottom margin starts it a little before it reaches the viewport.
+ * This is far more reliable on small/mobile screens than a high ratio like
+ * 0.3, which tall sections may never satisfy — leaving content stuck hidden.
+ */
+export const inView = {
+  once: true,
+  amount: "some",
+  margin: "0px 0px -10% 0px",
+} as const;
