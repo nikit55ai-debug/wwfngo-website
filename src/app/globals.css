@@ -1,26 +1,170 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* ------------------------------------------------------------------ *
+ * Waste Pickers Welfare Foundation — "PulseFlow" design tokens
+ * Royal-blue + cool-white, geometric/tech aesthetic. Tailwind v4 (CSS-only).
+ * Visual language borrowed from the PulseFlow brand system:
+ * deep blue, bento cards, dot-grid + radar motifs, pill controls.
+ * ------------------------------------------------------------------ */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Brand palette — blues */
+  --color-flow: #1b4de4; /* primary royal blue — CTAs, highlights, accent text (AA on white) */
+  --color-flow-bright: #2e63ff; /* brighter blue — gradients / hover */
+  --color-flow-deep: #143cb8; /* pressed / extra-contrast accent */
+  --color-flow-soft: #5b9bf5; /* sky-blue accent / glow */
+  --color-flow-pale: #eaf1fe; /* lightest blue wash — chips, icon bg */
+
+  /* Deep blues for full-bleed dark sections */
+  --color-navy: #0b1f66; /* dark surface */
+  --color-navy-deep: #081542; /* darkest gradient stop */
+
+  /* Neutrals (cool) */
+  --color-ink: #0b1533; /* near-black navy — primary text + dark accents */
+  --color-ink-soft: #16224d; /* dark surface variant */
+  --color-muted: #5b6478; /* cool gray secondary text */
+  --color-line: #e4e9f2; /* hairline borders on light */
+  --color-mist: #f5f8ff; /* barely-cool off-white alt sections */
+  --color-paper: #ffffff;
+
+  /* Semantic aliases */
+  --color-background: var(--color-paper);
+  --color-foreground: var(--color-ink);
+
+  /* Typography */
+  --font-display: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ------------------------------------------------------------------ *
+ * Base
+ * ------------------------------------------------------------------ */
+:root {
+  color-scheme: light;
+}
+
+* {
+  border-color: var(--color-line);
+}
+
+html {
+  scroll-behavior: smooth;
+  /* offset anchor targets for the sticky navbar */
+  scroll-padding-top: 5rem;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Display face — geometric, tech wordmark feel: tight + slightly bolder optical */
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+/* Eyebrow / kicker label */
+.eyebrow {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-flow);
+}
+
+::selection {
+  background: var(--color-flow);
+  color: var(--color-paper);
+}
+
+/* Visible, on-brand keyboard focus everywhere */
+:focus-visible {
+  outline: 3px solid var(--color-flow);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ------------------------------------------------------------------ *
+ * PulseFlow motifs
+ * ------------------------------------------------------------------ */
+
+/* Dot-grid halftone — adapts to currentColor; set text color + opacity on element */
+.dot-grid {
+  background-image: radial-gradient(currentColor 1.4px, transparent 1.5px);
+  background-size: 22px 22px;
+}
+
+/* Concentric "radar" rings emanating from the centre — for dark blue panels */
+.flow-radar {
+  background:
+    repeating-radial-gradient(
+      circle at center,
+      transparent 0 47px,
+      rgba(91, 155, 245, 0.16) 47px 48px
+    );
+}
+
+/* Deep blue gradient for dark sections (matches PulseFlow panels) */
+.bg-flow-gradient {
+  background: linear-gradient(
+    140deg,
+    var(--color-flow) 0%,
+    var(--color-navy) 55%,
+    var(--color-navy-deep) 100%
+  );
+}
+
+/* Soft blue glow rising from a base edge */
+.glow-flow {
+  background: radial-gradient(
+    60% 70% at 50% 100%,
+    color-mix(in srgb, var(--color-flow-soft) 55%, transparent) 0%,
+    color-mix(in srgb, var(--color-flow-soft) 22%, transparent) 40%,
+    transparent 72%
+  );
+}
+
+/* ------------------------------------------------------------------ *
+ * Camera-roll marquee — single row scrolling left→right continuously.
+ * Track holds the items duplicated once; translating by -50% loops
+ * seamlessly. Pauses on hover/focus-within.
+ * ------------------------------------------------------------------ */
+@keyframes camera-roll {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.camera-roll-track {
+  animation: camera-roll var(--roll-duration, 50s) linear infinite;
+  will-change: transform;
+}
+
+.camera-roll-viewport:hover .camera-roll-track,
+.camera-roll-viewport:focus-within .camera-roll-track {
+  animation-play-state: paused;
+}
+
+/* Honor reduced-motion globally as a safety net (components also gate JS) */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
 }

@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local Claude skills (installed locally, not vendored into the repo)
+.claude/skills/
